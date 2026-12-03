@@ -1,0 +1,13 @@
+.venv/
+__pycache__/
+.pytest_cache/
+.ipynb_checkpoints/
+.DS_Store
+.env
+.vscode/
+
+*.pyc
+*.aux
+*.log
+*.out
+*.synctex.gz
