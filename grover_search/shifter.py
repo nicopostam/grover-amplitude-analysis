@@ -26,5 +26,15 @@ def phase_oracle(num_qbits: int, m_states: list[str], circuit: QuantumCircuit) -
             circuit.x(qbit)
 
 
-def diffuser(num_qbits: int, m_states: list[str], circuit: QuantumCircuit) -> None:
-    
+def diffuser(circuit: qiskit.QuantumCircuit) -> None:
+    qbits = circuit.num_qubits
+
+    for bit in range(qbits):
+        circuit.h(bit)
+
+    phase_oracle(qbits, ["0" * qbits], circuit)
+
+    for bit in range(qbits):
+        circuit.h(bit)
+
+    circuit.global_phase += math.pi
